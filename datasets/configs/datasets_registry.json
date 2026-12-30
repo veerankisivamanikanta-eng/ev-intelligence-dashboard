@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "historical_data_notice": "All datasets below are historical recorded or benchmark datasets. Any future dashboard playback using test records will be explicitly labelled as Simulated Replay, not actual live EV telemetry.",
+  "datasets": [
+    {
+      "id": "nasa_battery_dataset",
+      "name": "NASA Battery Dataset (Cleaned CSV)",
+      "author_slug": "patrickfleith/nasa-battery-dataset",
+      "source": "Kaggle (NASA PCoE Origin)",
+      "source_url": "https://www.kaggle.com/datasets/patrickfleith/nasa-battery-dataset",
+      "data_nature": "Historical Laboratory Aging Data",
+      "local_raw_dir": "datasets/raw/nasa_battery_dataset",
+      "supported_formats": [".csv", ".mat"],
+      "description": "Cleaned CSV conversion of NASA Ames PCoE lithium-ion aging experiments containing a cycle index metadata.csv and individual time-series charge, discharge, and impedance CSV files per experiment.",
+      "documented_columns_note": "Based on published Kaggle dataset documentation. Exact columns and dtypes are verified automatically when raw files are placed locally.",
+      "expected_columns": [
+        "type",
+        "start_time",
+        "ambient_temperature",
+        "battery_id",
+        "test_id",
+        "uid",
+        "filename",
+        "Capacity",
+        "Re",
+        "Rct",
+        "Voltage_measured",
+        "Current_measured",
+        "Temperature_measured",
+        "Time"
+      ],
+      "target_columns": ["Capacity", "Re", "Rct"],
+      "group_column": "battery_id",
+      "cycle_column": "test_id",
+      "split_strategy": "GroupShuffleSplit by battery_id (prevents cross-cycle cell leakage)",
+      "task_support": {
+        "soc": "conditional",
+        "soh": "supported",
+        "rul": "supported",
+        "charging": "conditional"
+      },
+      "task_notes": {
+        "soc": "Conditional: SOC label is not directly provided in metadata.csv; requires Coulomb-counting derivation from current/time inside discharge/charge CSVs.",
+        "soh": "Supported: Capacity (Ah) per discharge cycle supports SOH calculation relative to each battery's initial/rated capacity.",
+        "rul": "Supported: Sequential aging cycles to end-of-life threshold enable cycle-life / RUL target construction.",
+        "charging": "Conditional: Contains charge-profile time-series traces, but not EVSE session tariffs or vehicle charging classes."
+      }
+    },
+    {
+      "id": "nasa_battery_cycle_level",
+      "name": "NASA Battery Cycle-Level Dataset",
+      "author_slug": "yashxss/nasa-battery-cycle-level-dataset",
+      "source": "Kaggle (Derived NASA Cycle-Level)",
+      "source_url": "https://www.kaggle.com/datasets/yashxss/nasa-battery-cycle-level-dataset",
+      "data_nature": "Historical Cycle-Aggregated Data",
+      "local_raw_dir": "datasets/raw/nasa_battery_cycle_level",
+      "supported_formats": [".csv", ".parquet", ".json"],
+      "description": "Consolidated cycle-level tabular dataset derived from NASA battery aging data summarizing voltage, temperature, discharge capacity, SOH, and RUL per battery cycle.",
+      "documented_columns_note": "Based on published Kaggle dataset documentation. Exact columns and dtypes are verified automatically when raw files are placed locally.",
+      "expected_columns": [
+        "battery_id",
+        "cycle",
+        "voltage",
+        "temperature",
+        "capacity",
+        "soh",
+        "rul"
+      ],
+      "target_columns": ["soh", "rul"],
+      "group_column": "battery_id",
+      "cycle_column": "cycle",
+      "split_strategy": "GroupShuffleSplit by battery_id (keeps entire test batteries unseen)",
+      "task_support": {
+        "soc": "not_supported",
+        "soh": "supported",
+        "rul": "supported",
+        "charging": "not_supported"
+      },
+      "task_notes": {
+        "soc": "Not supported: Cycle-level aggregated rows do not include intra-cycle SOC time-series targets.",
+        "soh": "Supported: Directly provides cycle-level SOH degradation values.",
+        "rul": "Supported: Directly provides remaining useful life (cycle count) targets.",
+        "charging": "Not supported: Lacks charging modes, station power, and duration labels."
+      }
+    },
+    {
+      "id": "soc_soh_batteries",
+      "name": "State of Charge and State of Health Dataset",
+      "author_slug": "pythonafroz/state-of-charge-and-state-of-health-of-batteries",
+      "source": "Kaggle",
+      "source_url": "https://www.kaggle.com/datasets/pythonafroz/state-of-charge-and-state-of-health-of-batteries",
+      "data_nature": "Historical BMS Operational Data",
+      "local_raw_dir": "datasets/raw/soc_soh_batteries",
+      "supported_formats": [".csv", ".mat", ".parquet", ".json"],
+      "description": "Battery management dataset covering charge/discharge operational metrics (voltage, current, temperature, and SOC/SOH indicators depending on sub-files).",
+      "documented_columns_note": "Exact column names must be inspected after downloading the raw archive because repository sub-files vary.",
+      "expected_columns": [
+        "voltage",
+        "current",
+        "temperature",
+        "soc",
+        "soh"
+      ],
+      "target_columns": ["soc", "soh"],
+      "group_column": null,
+      "cycle_column": "cycle",
+      "split_strategy": "Auto-detect battery/cell ID for GroupShuffleSplit; otherwise chronological cycle/index split (no random shuffle)",
+      "task_support": {
+        "soc": "conditional",
+        "soh": "conditional",
+        "rul": "conditional",
+        "charging": "not_supported"
+      },
+      "task_notes": {
+        "soc": "Verify after download: pipeline confirms whether an explicit SOC column exists before enabling supervised SOC training.",
+        "soh": "Verify after download: pipeline confirms whether an explicit SOH/capacity column exists.",
+        "rul": "Conditional: Only supported if continuous cycle-to-EOL sequences per cell are present.",
+        "charging": "Not supported unless charging session metadata/modes are verified in the raw files."
+      }
+    },
+    {
+      "id": "ev_battery_charging",
+      "name": "EV Battery Charging Dataset",
+      "author_slug": "programmer126/ev-battery-charging-dataset",
+      "source": "Kaggle",
+      "source_url": "https://www.kaggle.com/datasets/programmer126/ev-battery-charging-dataset",
+      "data_nature": "Historical / Benchmark Charging Session Records",
+      "local_raw_dir": "datasets/raw/ev_battery_charging",
+      "supported_formats": [".csv", ".parquet", ".json"],
+      "description": "Tabular EV charging session records capturing SOC, voltage, current, battery/ambient temperature, duration, degradation rate, charging mode, EV model, and charging duration class.",
+      "documented_columns_note": "Based on published Kaggle dataset documentation. Exact columns and dtypes are verified automatically when raw files are placed locally.",
+      "expected_columns": [
+        "SOC (%)",
+        "Voltage (V)",
+        "Current (A)",
+        "Battery Temp (°C)",
+        "Ambient Temp (°C)",
+        "Charging Duration (min)",
+        "Degradation Rate (%)",
+        "Charging Mode",
+        "EV Model",
+        "Optimal Charging Duration Class"
+      ],
+      "target_columns": ["Optimal Charging Duration Class", "Charging Duration (min)", "Degradation Rate (%)"],
+      "group_column": null,
+      "cycle_column": null,
+      "split_strategy": "Stratified train/test split on duration class (when present) for tabular session records",
+      "task_support": {
+        "soc": "conditional",
+        "soh": "not_supported",
+        "rul": "not_supported",
+        "charging": "supported"
+      },
+      "task_notes": {
+        "soc": "Conditional: Contains snapshot SOC (%) values per session, not continuous high-frequency time-series SOC tracking.",
+        "soh": "Not supported: Contains a single Degradation Rate (%) metric rather than validated capacity/SOH lifecycle trajectories.",
+        "rul": "Not supported: No cell-level cycle-to-EOL trajectory is provided.",
+        "charging": "Supported: Directly provides Charging Mode, Duration (min), Ambient/Battery Temp, and Optimal Charging Duration Class."
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Render Blueprint for EV Intelligence (FastAPI + PostgreSQL)
+# Deploy from https://dashboard.render.com -> Blueprints -> New Blueprint Instance
+# Remember to replace CORS_ORIGINS with your actual deployed Vercel HTTPS URL!
+
+databases:
+  - name: ev-intelligence-db
+    databaseName: ev_intelligence_db
+    user: ev_intelligence_user
+    plan: free
+
+services:
+  - type: web
+    name: ev-intelligence-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: ENABLE_DOCS
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ev-intelligence-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        value: https://YOUR-VERCEL-APP.vercel.app

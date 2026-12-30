@@ -1,0 +1,40 @@
+{
+  "config_version": "1.0.0",
+  "random_seed": 42,
+  "train_size": 0.8,
+  "test_size": 0.2,
+  "deduplication": {
+    "enabled": true,
+    "keep": "first"
+  },
+  "missing_values": {
+    "numeric_strategy": "median",
+    "categorical_strategy": "most_frequent",
+    "drop_row_if_target_missing": true,
+    "drop_column_if_missing_pct_above": 0.6
+  },
+  "physical_validation_bounds": {
+    "soc_pct": { "min": 0.0, "max": 100.0 },
+    "soh_pct": { "min": 0.0, "max": 120.0 },
+    "temperature_c": { "min": -40.0, "max": 100.0 },
+    "ambient_temperature_c": { "min": -40.0, "max": 70.0 },
+    "voltage_v": { "min": 0.0, "max": 1200.0 },
+    "capacity_ah": { "min": 0.0, "max": 500.0 },
+    "charging_duration_min": { "min": 0.0, "max": 2880.0 },
+    "rul_cycles": { "min": 0.0, "max": 50000.0 }
+  },
+  "outlier_handling": {
+    "method": "filter_physical_bounds_only",
+    "note": "Extreme valid electrochemical spikes (e.g. peak DC current or end-of-life fade) are preserved rather than blindly clipped; only physically impossible sensor errors are removed."
+  },
+  "eda": {
+    "generate_plots": true,
+    "max_hist_columns": 6,
+    "figure_dpi": 130
+  },
+  "leakage_prevention": {
+    "prefer_group_split_by_battery_id": true,
+    "fallback_chronological_when_single_battery": true,
+    "never_fit_imputers_on_test_data": true
+  }
+}

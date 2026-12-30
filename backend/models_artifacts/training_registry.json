@@ -1,0 +1,50 @@
+{
+  "registry_version": "1.0.0",
+  "last_training_run_at": "2026-12-30T11:48:06.294695+00:00",
+  "random_seed": 42,
+  "models": {
+    "soc": {
+      "task": "soc",
+      "display_name": "State of Charge (SOC) Estimator",
+      "target_unit": "%",
+      "status": "not_trained",
+      "reason": "No prepared train/test split with an explicit target label (soc, soc_pct, state_of_charge, state_of_charge_pct) was found in datasets/splits/.",
+      "candidate_datasets": [
+        "soc_soh_batteries",
+        "ev_battery_charging"
+      ],
+      "note": "Requires an explicit SOC target column in the prepared split. Does not fabricate Coulomb-counted labels silently.",
+      "test_metrics": null,
+      "features": []
+    },
+    "soh": {
+      "task": "soh",
+      "display_name": "State of Health (SOH) Estimator",
+      "target_unit": "%",
+      "status": "not_trained",
+      "reason": "No prepared train/test split with an explicit target label (soh, soh_pct, state_of_health, state_of_health_pct) was found in datasets/splits/.",
+      "candidate_datasets": [
+        "nasa_battery_cycle_level",
+        "soc_soh_batteries",
+        "nasa_battery_dataset"
+      ],
+      "note": "Requires an explicit SOH target column (e.g., nasa_battery_cycle_level).",
+      "test_metrics": null,
+      "features": []
+    },
+    "rul": {
+      "task": "rul",
+      "display_name": "Remaining Useful Life (RUL) Estimator",
+      "target_unit": "cycles",
+      "status": "not_trained",
+      "reason": "No prepared train/test split with an explicit target label (rul, rul_cycles, remaining_useful_life, remaining_cycles) was found in datasets/splits/.",
+      "candidate_datasets": [
+        "nasa_battery_cycle_level",
+        "nasa_battery_dataset"
+      ],
+      "note": "Requires an explicit RUL cycle-life target column without future cycle leakage.",
+      "test_metrics": null,
+      "features": []
+    }
+  }
+}

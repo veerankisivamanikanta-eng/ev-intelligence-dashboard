@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  --color-navy-950: #040914;
+  --color-navy-900: #060d1f;
+  --color-navy-850: #0a1428;
+  --color-navy-800: #0e1b35;
+  --color-navy-700: #162749;
+  --color-navy-600: #223863;
+
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #050b18;
+  --bg-surface: rgba(11, 21, 42, 0.78);
+  --bg-surface-solid: #0b152a;
+  --bg-surface-elevated: rgba(16, 30, 58, 0.85);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-highlight: rgba(34, 211, 238, 0.3);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-primary: #06b6d4;
+  --accent-secondary: #3b82f6;
+  --accent-glow: rgba(6, 182, 212, 0.22);
+  --accent-soft: rgba(6, 182, 212, 0.12);
+  --accent-text: #22d3ee;
+
+  --scrollbar-track: #071022;
+  --scrollbar-thumb: #243b63;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-primary);
+}
+
+:root[data-accent="electric"] {
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+  --accent-glow: rgba(59, 130, 246, 0.24);
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-text: #60a5fa;
+}
+
+:root[data-accent="teal"] {
+  --accent-primary: #14b8a6;
+  --accent-secondary: #06b6d4;
+  --accent-glow: rgba(20, 184, 166, 0.24);
+  --accent-soft: rgba(20, 184, 166, 0.13);
+  --accent-text: #2dd4bf;
+}
+
+:root[data-theme="midnight"] {
+  --bg-canvas: #03060f;
+  --bg-surface: rgba(8, 14, 28, 0.86);
+  --bg-surface-solid: #080e1c;
+  --bg-surface-elevated: rgba(13, 22, 42, 0.92);
+}
+
+:root[data-theme="slate"] {
+  --bg-canvas: #0b1526;
+  --bg-surface: rgba(18, 32, 56, 0.82);
+  --bg-surface-solid: #122038;
+  --bg-surface-elevated: rgba(24, 42, 72, 0.9);
+  --border-subtle: rgba(186, 206, 232, 0.18);
+}
+
+/* Legacy scrollbar fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle ambient circuit grid canvas pattern */
+.ev-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(6, 182, 212, 0.11), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(59, 130, 246, 0.10), transparent 34%),
+    radial-gradient(circle at 52% 92%, rgba(20, 184, 166, 0.08), transparent 40%),
+    linear-gradient(rgba(56, 189, 248, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 32px rgba(2, 8, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--border-highlight);
+  box-shadow: 0 14px 38px rgba(2, 8, 22, 0.55), 0 0 24px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient-ev {
+  background: linear-gradient(95deg, #f8fafc 0%, #67e8f9 52%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native dialog modal scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(3, 8, 20, 0.72);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog:not([open]) {
+  display: none;
+}
+
+/* Subtle energy flow line animation */
+@keyframes energyFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-energy-flow {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.15) 0%,
+    rgba(34, 211, 238, 0.95) 25%,
+    rgba(59, 130, 246, 0.9) 50%,
+    rgba(20, 184, 166, 0.95) 75%,
+    rgba(6, 182, 212, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: energyFlow 2.6s linear infinite;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.8s linear infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-energy-flow,
+  .animate-subtle-pulse,
+  .animate-dash-flow {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive table wrapper using @container queries (Modern Web Guidance) */
+.ev-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.ev-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ev-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+@container (width < 640px) {
+  .ev-table-responsive,
+  .ev-table-responsive thead,
+  .ev-table-responsive tbody,
+  .ev-table-responsive tr,
+  .ev-table-responsive th,
+  .ev-table-responsive td {
+    display: block;
+  }
+
+  .ev-table-responsive thead {
+    display: none;
+  }
+
+  .ev-table-responsive tbody tr {
+    margin-block-end: 0.75rem;
+    padding: 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 29, 56, 0.65);
+  }
+
+  .ev-table-responsive tbody th,
+  .ev-table-responsive tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0 !important;
+    border: none !important;
+    text-align: right;
+  }
+
+  .ev-table-responsive tbody th::before,
+  .ev-table-responsive tbody td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+  }
+}
+
+/* Brand-consistent form control styling with @supports not fallback */
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"],
+progress {
+  accent-color: var(--accent-primary);
+}
+
+input[type="range"] {
+  cursor: pointer;
+}
+
+@supports not (accent-color: #06b6d4) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--accent-primary) var(--progress, 50%),
+      rgba(148, 163, 184, 0.25) var(--progress, 50%)
+    );
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: var(--accent-primary);
+    margin-top: -5px;
+  }
+}
+
+/* Disable heavy animations when user toggles off in Settings */
+[data-animations="off"] *,
+[data-animations="off"] *::before,
+[data-animations="off"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Compact density preference */
+[data-density="compact"] .density-pad {
+  padding: 0.9rem !important;
+}
+[data-density="compact"] .density-gap {
+  gap: 0.85rem !important;
+}
+
+/* Recharts dark theme polish */
+.recharts-default-tooltip {
+  background: transparent !important;
+  border: none !important;
+}
+.recharts-cartesian-axis-tick-value {
+  fill: #8da2c0;
+  font-size: 11px;
+}
+.recharts-legend-item-text {
+  color: #cbd5e1 !important;
+  font-size: 12px !important;
+}

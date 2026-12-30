@@ -1,0 +1,41 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Secrets & local environment
+.env
+.env.local
+.env.*.local
+
+# Testing & tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Future large datasets & trained ML artifacts
+datasets/
+models_artifacts/*.joblib
+models_artifacts/*.pkl
+*.pkl
+*.joblib
+*.h5
+*.pt
+
+# IDE
+.vscode/
+.idea/

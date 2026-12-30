@@ -1,0 +1,75 @@
+{
+  "pipeline_version": "1.0.0",
+  "config_version": "1.0.0",
+  "config_hash": "84a3658f5b8373b2",
+  "last_run_at": "2026-12-30T11:39:34.665509+00:00",
+  "summary": {
+    "total_registered": 4,
+    "processed_count": 0,
+    "awaiting_raw_data_count": 4,
+    "error_count": 0,
+    "total_clean_rows": 0
+  },
+  "datasets": [
+    {
+      "id": "nasa_battery_dataset",
+      "name": "NASA Battery Dataset (Cleaned CSV)",
+      "raw_files_found": 0,
+      "status": "awaiting_raw_data",
+      "processed_at": null,
+      "error": null,
+      "rows_raw": null,
+      "rows_clean": null,
+      "rows_train": null,
+      "rows_test": null,
+      "split_method": null,
+      "report_file": null,
+      "figures": []
+    },
+    {
+      "id": "nasa_battery_cycle_level",
+      "name": "NASA Battery Cycle-Level Dataset",
+      "raw_files_found": 0,
+      "status": "awaiting_raw_data",
+      "processed_at": null,
+      "error": null,
+      "rows_raw": null,
+      "rows_clean": null,
+      "rows_train": null,
+      "rows_test": null,
+      "split_method": null,
+      "report_file": null,
+      "figures": []
+    },
+    {
+      "id": "soc_soh_batteries",
+      "name": "State of Charge and State of Health Dataset",
+      "raw_files_found": 0,
+      "status": "awaiting_raw_data",
+      "processed_at": null,
+      "error": null,
+      "rows_raw": null,
+      "rows_clean": null,
+      "rows_train": null,
+      "rows_test": null,
+      "split_method": null,
+      "report_file": null,
+      "figures": []
+    },
+    {
+      "id": "ev_battery_charging",
+      "name": "EV Battery Charging Dataset",
+      "raw_files_found": 0,
+      "status": "awaiting_raw_data",
+      "processed_at": null,
+      "error": null,
+      "rows_raw": null,
+      "rows_clean": null,
+      "rows_train": null,
+      "rows_test": null,
+      "split_method": null,
+      "report_file": null,
+      "figures": []
+    }
+  ]
+}
