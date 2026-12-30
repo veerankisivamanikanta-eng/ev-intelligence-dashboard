@@ -30,7 +30,6 @@ STATUS_PATH = REPORTS_DIR / "pipeline_status.json"
 router = APIRouter(
     prefix="/api/datasets",
     tags=["Datasets"],
-    dependencies=[Depends(get_current_user)],
 )
 
 

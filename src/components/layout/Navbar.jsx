@@ -12,12 +12,10 @@ import {
   CheckCircle2,
   ChevronRight,
   ChevronDown,
-  LogOut,
   Settings,
 } from 'lucide-react'
 import { NAV_ITEMS } from './Sidebar'
 import { usePreferences } from '../../hooks/usePreferences'
-import { useAuth } from '../../hooks/useAuth'
 import { Modal } from '../ui/Modal'
 import { SECURITY_EVENTS } from '../../data/cybersecurityData'
 import { PLANNED_DATASETS } from '../../data/datasetsData'
@@ -27,10 +25,8 @@ export function Navbar({ onOpenMobile, notifications, unreadCount, onMarkRead, o
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { preferences } = usePreferences()
-  const { user, logout } = useAuth()
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
-  const [loggingOut, setLoggingOut] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
   const notifRef = useRef(null)
@@ -105,9 +101,9 @@ export function Navbar({ onOpenMobile, notifications, unreadCount, onMarkRead, o
     )
   }, [query])
 
-  const displayName = user?.fullName || preferences.profile.name
-  const displayRole = user?.role || preferences.profile.role
-  const displayEmail = user?.email || preferences.profile.email
+  const displayName = preferences.profile.name
+  const displayRole = preferences.profile.role
+  const displayEmail = preferences.profile.email
 
   const initials = displayName
     .split(' ')
@@ -290,7 +286,7 @@ export function Navbar({ onOpenMobile, notifications, unreadCount, onMarkRead, o
                   <p className="truncate text-[11px] text-cyan-300/90">
                     {displayEmail}
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-500">Authenticated session</p>
+                  <p className="mt-1 text-[10px] text-slate-500">Direct dashboard mode</p>
                 </div>
                 <div className="p-1.5">
                   <button
@@ -304,22 +300,6 @@ export function Navbar({ onOpenMobile, notifications, unreadCount, onMarkRead, o
                   >
                     <Settings className="h-4 w-4 text-slate-400" />
                     <span>Profile &amp; Settings</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    disabled={loggingOut}
-                    onClick={async () => {
-                      setLoggingOut(true)
-                      await logout()
-                      setLoggingOut(false)
-                      setProfileOpen(false)
-                      navigate('/login', { replace: true })
-                    }}
-                    className="mt-0.5 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-rose-300 transition hover:bg-rose-500/12 hover:text-rose-200 disabled:opacity-60"
-                  >
-                    <LogOut className="h-4 w-4" />
-                    <span>{loggingOut ? 'Logging out...' : 'Log out'}</span>
                   </button>
                 </div>
               </div>

@@ -23,7 +23,6 @@ from app.ml.inference import (
 router = APIRouter(
     prefix="/api/predictions",
     tags=["ML Predictions"],
-    dependencies=[Depends(get_current_user)],
 )
 
 

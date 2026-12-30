@@ -19,7 +19,6 @@ from app.services.smart_charging_service import compute_smart_charging_recommend
 router = APIRouter(
     prefix="/api/charging",
     tags=["Smart Charging"],
-    dependencies=[Depends(get_current_user)],
 )
 
 

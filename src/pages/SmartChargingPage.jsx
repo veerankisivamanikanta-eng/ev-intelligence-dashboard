@@ -31,7 +31,7 @@ import { CHARGING_HISTORY, CHARGING_MODES } from '../data/chargingData'
 import { usePreferences } from '../hooks/usePreferences'
 import { convertTempValue, formatDurationMinutes, tempUnitSymbol } from '../utils/formatters'
 import { cn } from '../utils/cn'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const PACK_CAPACITY_KWH = 78
 
@@ -55,7 +55,7 @@ export function SmartChargingPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await authFetch('/api/charging/recommend', {
+      const res = await apiFetch('/api/charging/recommend', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

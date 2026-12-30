@@ -14,7 +14,7 @@ import { GlassCard } from '../components/ui/GlassCard'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { DataTable } from '../components/ui/DataTable'
 import { Modal } from '../components/ui/Modal'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const TASK_ORDER = ['soc', 'soh', 'rul']
 
@@ -35,7 +35,7 @@ export function AIPredictionsPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await authFetch('/api/predictions/status')
+      const res = await apiFetch('/api/predictions/status')
       if (!res.ok) {
         throw new Error(`Failed to fetch model status (${res.status}).`)
       }
@@ -106,7 +106,7 @@ export function AIPredictionsPage() {
         }
       }
 
-      const res = await authFetch(`/api/predictions/${activeTask}`, {
+      const res = await apiFetch(`/api/predictions/${activeTask}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ features: parsedFeatures }),

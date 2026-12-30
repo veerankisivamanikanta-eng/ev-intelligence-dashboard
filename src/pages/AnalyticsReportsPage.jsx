@@ -36,7 +36,7 @@ import { StatusBadge } from '../components/ui/StatusBadge'
 import { usePreferences } from '../hooks/usePreferences'
 import { convertTempValue, tempUnitSymbol } from '../utils/formatters'
 import { exportAnalyticsPDF } from '../utils/exporters'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const PERIOD_OPTIONS = [
   { id: '24h', label: '24h' },
@@ -70,7 +70,7 @@ export function AnalyticsReportsPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await authFetch(
+      const res = await apiFetch(
         `/api/analytics/overview?range=${encodeURIComponent(period)}&vehicle_id=${encodeURIComponent(vehicleId)}`
       )
       if (!res.ok) {
@@ -104,7 +104,7 @@ export function AnalyticsReportsPage() {
     setExportMsg('')
     setError('')
     try {
-      const res = await authFetch(
+      const res = await apiFetch(
         `/api/analytics/export/csv?range=${encodeURIComponent(period)}&vehicle_id=${encodeURIComponent(vehicleId)}`
       )
       if (!res.ok) {

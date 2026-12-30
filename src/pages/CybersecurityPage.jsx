@@ -36,7 +36,7 @@ import { ChartCard } from '../components/ui/ChartCard'
 import { CustomTooltip } from '../components/ui/CustomTooltip'
 import { DataTable } from '../components/ui/DataTable'
 import { Modal } from '../components/ui/Modal'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const SEVERITY_FILTERS = [
   { id: 'all', label: 'All Events' },
@@ -126,7 +126,7 @@ export function CybersecurityPage() {
       if (!silent) setLoading(true)
       setError('')
       try {
-        const res = await authFetch(
+        const res = await apiFetch(
           `/api/cybersecurity/alerts?severity=${encodeURIComponent(severityFilter)}&limit=100`
         )
         if (!res.ok) {
@@ -159,7 +159,7 @@ export function CybersecurityPage() {
     setError('')
     setActionMessage('')
     try {
-      const res = await authFetch('/api/cybersecurity/analyze', {
+      const res = await apiFetch('/api/cybersecurity/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(testCase.payload),
@@ -184,7 +184,7 @@ export function CybersecurityPage() {
     setError('')
     setActionMessage('')
     try {
-      const res = await authFetch('/api/cybersecurity/train-baseline', {
+      const res = await apiFetch('/api/cybersecurity/train-baseline', {
         method: 'POST',
       })
       const data = await res.json().catch(() => null)

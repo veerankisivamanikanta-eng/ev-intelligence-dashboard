@@ -39,7 +39,6 @@ PROCESSED_DIR = PROJECT_ROOT / "datasets" / "processed"
 router = APIRouter(
     prefix="/api/battery",
     tags=["Battery Monitoring"],
-    dependencies=[Depends(get_current_user)],
 )
 
 RANGE_DELTAS: dict[str, timedelta | None] = {

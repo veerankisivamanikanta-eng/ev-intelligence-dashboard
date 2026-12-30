@@ -28,7 +28,6 @@ from app.models.cybersecurity import SecurityAlert
 router = APIRouter(
     prefix="/api/analytics",
     tags=["Analytics & Reports"],
-    dependencies=[Depends(get_current_user)],
 )
 
 RANGE_DELTAS: dict[str, timedelta | None] = {

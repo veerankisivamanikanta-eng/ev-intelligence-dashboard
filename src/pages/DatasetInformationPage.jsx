@@ -16,7 +16,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 import { GlassCard } from '../components/ui/GlassCard'
 import { StatusBadge } from '../components/ui/StatusBadge'
 import { Modal } from '../components/ui/Modal'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const TASK_LABELS = [
   { key: 'soc', label: 'SOC' },
@@ -64,7 +64,7 @@ export function DatasetInformationPage() {
     setLoading(true)
     setError('')
     try {
-      const res = await authFetch('/api/datasets')
+      const res = await apiFetch('/api/datasets')
       if (!res.ok) {
         throw new Error(`Failed to fetch datasets (${res.status}).`)
       }
@@ -92,7 +92,7 @@ export function DatasetInformationPage() {
 
     setEdaLoading(true)
     try {
-      const res = await authFetch(`/api/datasets/${encodeURIComponent(ds.id)}/report`)
+      const res = await apiFetch(`/api/datasets/${encodeURIComponent(ds.id)}/report`)
       if (res.ok) {
         setEdaReport(await res.json())
       }

@@ -34,7 +34,6 @@ from app.schemas.cybersecurity import (
 router = APIRouter(
     prefix="/api/cybersecurity",
     tags=["Cybersecurity Monitoring"],
-    dependencies=[Depends(get_current_user)],
 )
 
 

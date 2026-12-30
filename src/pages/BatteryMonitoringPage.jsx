@@ -43,7 +43,7 @@ import { BATTERY_MODULES } from '../data/telemetryData'
 import { usePreferences } from '../hooks/usePreferences'
 import { convertTempValue, formatTemp, tempUnitSymbol } from '../utils/formatters'
 import { cn } from '../utils/cn'
-import { authFetch } from '../utils/authService'
+import { apiFetch } from '../utils/apiClient'
 
 const RANGE_OPTIONS = [
   { id: '1h', label: 'Last hour' },
@@ -88,7 +88,7 @@ export function BatteryMonitoringPage() {
       if (!silent) setLoading(true)
       setError('')
       try {
-        const res = await authFetch(
+        const res = await apiFetch(
           `/api/battery/history?vehicle_id=${encodeURIComponent(vehicleId)}&range=${encodeURIComponent(range)}&limit=120`
         )
         if (!res.ok) {
@@ -124,7 +124,7 @@ export function BatteryMonitoringPage() {
     try {
       const idx = stepIndexRef.current
       stepIndexRef.current += 1
-      const res = await authFetch(
+      const res = await apiFetch(
         `/api/battery/replay/step?vehicle_id=${encodeURIComponent(vehicleId)}&step_index=${idx}`,
         { method: 'POST' }
       )
